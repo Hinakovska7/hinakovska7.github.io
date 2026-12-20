@@ -13,6 +13,7 @@ assets/js/theme-init.js                        保存済みテーマの適用（
 assets/js/site.js                              テーマ切替
 assets/js/contact.js                           連絡先ページ専用（メールアドレスの表示）
 assets/js/math.js                              MathJax の設定と読み込み
+favicon.ico, icon-192.png, apple-touch-icon.png   ファビコン（元画像は assets/favicon-source-64.png、64×64 のドット絵）
 404.html, .nojekyll                            404 ページ / Jekyll 処理の無効化
 robots.txt, sitemap.xml                        検索エンジン向け（連絡先ページは含めず noindex）
 ```
@@ -98,3 +99,15 @@ OS の設定に自動で追従する。ヘッダのボタンで「自動 → ラ
 ## 公開
 
 `main` ブランチを GitHub Pages の公開元にする（Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/ (root)`）。ライセンスは未定。
+
+## ファビコンの再生成
+
+元画像（`assets/favicon-source-64.png`）から、Pillow で次のように作る。
+
+```python
+from PIL import Image
+src = Image.open('assets/favicon-source-64.png').convert('RGBA')
+src.save('favicon.ico', format='ICO', sizes=[(16, 16), (32, 32), (48, 48)])
+src.resize((192, 192), Image.NEAREST).save('icon-192.png')            # 3 倍の最近傍補間（ドットを保つ）
+src.resize((512, 512), Image.NEAREST).resize((180, 180), Image.LANCZOS).convert('RGB').save('apple-touch-icon.png')
+```
