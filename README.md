@@ -42,21 +42,14 @@ grep -rn 'TODO' --include='*.html' .
 
 ## 連絡先（メールアドレス）
 
-アドレスは HTML・`site.js` には書かず、連絡先ページ専用の `assets/js/contact.js` に XOR でマスクした数値列として持つ。
+**メールアドレスはリポジトリに置かない**（コード・コミットメッセージ・PR を含む）。GitHub の Secret `CONTACT_EMAIL` に登録し、公開時に `tools/build_site.py` がマスクした数値列にして `contact.js` に埋め込む。
 
-- ページには伏せ字（`**********@*******.***`）だけを表示し、「メールアドレスを表示する」ボタンを押したときに初めてアドレスを組み立てる。スクリプトからの擬似クリック（`isTrusted` が偽）では表示しない。表示後に `mailto:` リンクとコピーボタンが出る。
-- 連絡先ページには `noindex` を付け、`sitemap.xml` にも載せていない（`robots.txt` では拒否していない。拒否すると `noindex` が読まれない）。ページを追加したら `sitemap.xml` も更新する。
-- アドレスを変えるときは、次の Python で `USER`（@ の前）と `HOST`（@ の後）を作り、`contact.js` の配列を差し替える。
-
-```python
-K = [0x5a, 0x13, 0x7c, 0x21, 0x6e]   # contact.js の KEY と同じ値
-enc = lambda t: ', '.join('0x%02x' % (ord(c) ^ K[i % len(K)]) for i, c in enumerate(t))
-print(enc('yourname'))      # USER
-print(enc('example.com'))   # HOST
-```
-
-- 限界: マスクはパターン照合による収集への対策で、JavaScript を実行して人間のようにクリックするボットや、人間による収集は防げない。受信側のスパムフィルタ・公開専用のエイリアスと併用すること。
-- 注意: 過去のコミットにアドレスが含まれている（`git log -S` で確認できる）。公開リポジトリでは、履歴は公開されていると考えること。
+- 登録: Settings → Secrets and variables → Actions → New repository secret（名前 `CONTACT_EMAIL`）。
+- 公開元: Settings → Pages → Build and deployment → Source を **GitHub Actions** にする。
+- アドレスを変えるとき: Secret を更新し、Actions → Deploy site → Run workflow を実行する（コミット不要）。
+- ローカルプレビューではアドレスは表示されない。
+- ページには伏せ字を表示し、ボタンを実際に押したときだけアドレスを組み立てる。連絡先ページは `noindex` とし、`sitemap.xml` に載せない。
+- 限界: 公開サイトの `contact.js` からは復元できる。履歴に残さないための仕組みであり、アドレスを秘密にするものではない。
 
 ## 論文・プレプリントを追加するとき
 
@@ -98,7 +91,9 @@ OS の設定に自動で追従する。ヘッダのボタンで「自動 → ラ
 
 ## 公開
 
-`main` ブランチを GitHub Pages の公開元にする（Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/ (root)`）。ライセンスは未定。
+`main` への push で `.github/workflows/deploy.yml` がサイトを組み立てて公開する（Pages の Source は GitHub Actions）。サイトのルートに新しいファイルやディレクトリを足したら、`tools/build_site.py` の一覧にも追加する。
+
+ライセンスは README の各節を参照（サイトのコード・文章は未定）。
 
 ## ファビコンの再生成
 
