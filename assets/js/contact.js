@@ -1,11 +1,12 @@
-// 連絡先ページ専用。メールアドレスは HTML に置かず、ここにマスクした数値列として持つ。
+// 連絡先ページ専用。このリポジトリにはメールアドレスを置かない。
+// KEY / USER / HOST は空にしておき、公開時に tools/build_site.py が Secret の値から埋め込む。
 // 利用者が「表示する」ボタンを押したとき（実際の操作のみ）に初めて組み立てる。
-// アドレスを変えるときは README.md の「連絡先（メールアドレス）」を参照。
+// 設定方法は README.md の「連絡先（メールアドレス）」を参照。
 (function () {
   'use strict';
-  var KEY = [0x5a, 0x13, 0x7c, 0x21, 0x6e];
-  var USER = [0x29, 0x7c, 0x1a, 0x48, 0x0f, 0x05, 0x7b, 0x15, 0x4f, 0x0f, 0x31, 0x7c, 0x0a, 0x52, 0x05, 0x3b];   // @ の前
-  var HOST = [0x35, 0x66, 0x08, 0x4d, 0x01, 0x35, 0x78, 0x52, 0x42, 0x01, 0x37];   // @ の後
+  var KEY = [];
+  var USER = [];   // @ の前
+  var HOST = [];   // @ の後
   function unmask(a) {
     var s = '';
     for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i] ^ KEY[i % KEY.length]);
@@ -22,6 +23,14 @@
   var out = box.querySelector('.contact-address');
   var nojs = box.querySelector('.contact-nojs');
   if (nojs) nojs.remove();
+
+  if (!USER.length || !HOST.length) {          // ローカルプレビューなど、未設定の場合
+    var none = document.createElement('p');
+    none.className = 'note';
+    none.textContent = ja ? 'この環境ではアドレスが設定されていません。' : 'No address is configured in this environment.';
+    box.appendChild(none);
+    return;
+  }
 
   var btn = document.createElement('button');
   btn.type = 'button';
