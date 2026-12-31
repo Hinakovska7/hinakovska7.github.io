@@ -53,18 +53,7 @@ grep -rn 'TODO' --include='*.html' .
 
 ## 論文・プレプリントを追加するとき
 
-現在は持っていないため、ページとナビを置いていない。必要になったら `publications/index.html` と `en/publications/index.html` を既存ページ（例: `links/`）から複製し、全ページの `<nav>` に追加する。項目の書式例:
-
-```html
-<ol class="pubs" reversed>
-  <li>
-    <span class="authors">著者名</span>,
-    <cite>タイトル</cite>,
-    <span class="venue">雑誌名 巻(号), 年, pp. x&ndash;y</span>.
-    <a href="https://arxiv.org/abs/XXXX.XXXXX">arXiv:XXXX.XXXXX</a>
-  </li>
-</ol>
-```
+`publications/index.html` と `en/publications/index.html` の `<li class="note-card">` を複製して書き換える（新しいものを上に）。更新履歴（日英）とトップの「最近の更新」にも記録する。
 
 ## 数式（MathJax）
 
