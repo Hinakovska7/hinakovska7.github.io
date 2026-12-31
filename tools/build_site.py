@@ -11,7 +11,7 @@ import sys
 # 公開するもの（README や tools は含めない）
 ITEMS = [
     'index.html', '404.html', 'favicon.ico', 'icon-192.png', 'apple-touch-icon.png',
-    'robots.txt', 'sitemap.xml', 'assets', 'contact', 'en', 'links', 'news', 'notes',
+    'robots.txt', 'sitemap.xml', 'assets', 'contact', 'en', 'links', 'news', 'notes', 'publications',
 ]
 
 

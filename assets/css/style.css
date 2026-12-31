@@ -155,3 +155,5 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width:
 }
 @media (prefers-reduced-motion: reduce) { .note-card { transition: none; } .note-card:hover { transform: none; } }
 @media print { .site-header .header-tools, .skip-link { display: none; } }
+
+.note-card .author { font-size: 0.75rem; }
